@@ -8,6 +8,13 @@
       "when": 1796319994370,
       "tag": "0000_tighten_inquiries_and_attachments",
       "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1796740424960,
+      "tag": "0001_lock_down_role_check_and_file_listing",
+      "breakpoints": true
     }
   ]
 }

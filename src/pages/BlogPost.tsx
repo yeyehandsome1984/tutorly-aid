@@ -92,6 +92,13 @@ const BlogPost = () => {
     enabled: !!post?.category,
   });
 
+  // Memoize optimized content to avoid re-processing on every render.
+  // Must stay above the early returns so hooks run in the same order every render.
+  const content = post?.content;
+  const optimizedContent = useMemo(() => {
+    return content ? optimizeBlogContent(content) : "";
+  }, [content]);
+
   if (isLoading) {
     return <BlogPostSkeleton />;
   }
@@ -99,11 +106,6 @@ const BlogPost = () => {
   if (error || !post) {
     return <Navigate to="/blog" replace />;
   }
-
-  // Memoize optimized content to avoid re-processing on every render
-  const optimizedContent = useMemo(() => {
-    return optimizeBlogContent(post.content);
-  }, [post.content]);
 
   return (
     <div className="min-h-screen bg-background">
